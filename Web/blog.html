@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog & Haberler - Netaş Telekom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- YÖNERGE GEREĞİ ZORUNLU KIRMIZI UYARI BANDI -->
+    <div class="top-warning-bar">
+        Bu site Web Tasarım dersi kapsamında yapılmıştır ve sitedeki bilgilerin geçerliliği yoktur.
+    </div>
+  
+    <!-- ANA MENÜ BARI -->
+    <header class="main-header">
+        <div class="logo">NETAŞ<span>TELEKOM</span></div>
+        <nav class="nav-menu">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="hakkimizda.html">Hakkımızda</a>
+            <a href="hizmetler.html">Ürünler & Hizmetler</a>
+            <a href="academy.html">Netaş Academy</a>
+            <a href="blog.html" class="active">Blog</a>
+            <a href="kariyer.html">Kariyer</a>
+            <a href="iletisim.html">İletişim</a>
+        </nav>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </header>
+
+    <!-- BLOG SAYFA İÇERİĞİ -->
+    <main class="main-content">
+        
+        <!-- Üst Banner Alanı -->
+        <section class="page-banner">
+            <div class="banner-text">
+                <h2>Teknoloji Bloğu</h2>
+                <p>Bilişim dünyasından en son trendler, uzman görüşleri ve Netaş'tan güncel haberler.</p>
+            </div>
+        </section>
+
+        <section class="blog-section">
+            <div class="blog-container">
+                
+                <!-- ÖNE ÇIKAN BÜYÜK YAZI (FEATURED POST) -->
+                <div class="featured-post">
+                    <div class="featured-badge">🔥 Öne Çıkan Haber</div>
+                    <div class="featured-content">
+                        <span class="blog-date">15 Haziran 2026</span>
+                        <h2>5G ve Ötesi: Türkiye'nin Dijital Altyapısında Yeni Dönem</h2>
+                        <p>Netaş Ar-Ge merkezinde geliştirilen yerli 5G teknolojileri, sanayide otomasyondan akıllı şehirlere kadar geniş bir yelpazede devrim yaratmaya hazırlanıyor. Yeni nesil ağların kurumsal verimliliğe etkilerini mercek altına aldık.</p>
+                        <a href="iletisim.html" class="blog-read-more">Devamını Oku &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- DİĞER BLOG YAZILARI GRİD YAPISI -->
+                <div class="blog-grid">
+                    
+                    <!-- Kart 1: Siber Güvenlik -->
+                    <article class="blog-card">
+                        <div class="blog-card-header">
+                            <span class="blog-category">Siber Güvenlik</span>
+                            <span class="blog-card-date">10 Haziran 2026</span>
+                        </div>
+                        <div class="blog-card-body">
+                            <h3>Kuantum Sonrası Kriptografi ve Veri Güvenliği</h3>
+                            <p>Kuantum bilgisayarların yükselişiyle geleneksel şifreleme yöntemleri tehdit altında. Geleceğin siber savunma stratejilerini inceliyoruz.</p>
+                            <a href="iletisim.html" class="blog-link">Makaleyi Oku</a>
+                        </div>
+                    </article>
+
+                    <!-- Kart 2: Yapay Zeka -->
+                    <article class="blog-card">
+                        <div class="blog-card-header">
+                            <span class="blog-category">Yapay Zekâ</span>
+                            <span class="blog-card-date">02 Haziran 2026</span>
+                        </div>
+                        <div class="blog-card-body">
+                            <h3>Büyük Veri Analitiğinde AI ve Makine Öğrenmesi</h3>
+                            <p>Şirketlerin elindeki devasa veri yığınlarını anlamlı iş stratejilerine dönüştüren yapay zekâ algoritmalarının perde arkası.</p>
+                            <a href="iletisim.html" class="blog-link">Makaleyi Oku</a>
+                        </div>
+                    </article>
+
+                    <!-- Kart 3: Akademi/Kariyer -->
+                    <article class="blog-card">
+                        <div class="blog-card-header">
+                            <span class="blog-category">Akademi</span>
+                            <span class="blog-card-date">28 Mayıs 2026</span>
+                        </div>
+                        <div class="blog-card-body">
+                            <h3>Genç Mühendisler İçin Bulut Teknolojileri Yol Haritası</h3>
+                            <p>Netaş Academy eğitmenlerinden, bulut bilişim ve DevOps alanında kariyer yapmak isteyen üniversite öğrencilerine altın tavsiyeler.</p>
+                            <a href="iletisim.html" class="blog-link">Makaleyi Oku</a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+       <!-- FOOTER ALANI -->
+    <footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-col">
+            <h3 class="footer-logo">NETAŞ<span>TELEKOM</span></h3>
+            <p>Yenilikçi çözümlerimizle işletmenizi büyütüyor, geleceğe birlikte yön veriyoruz.</p>
+     <div class="footer-socials">
+    <!-- Facebook İkonu -->
+    <a href="#" target="_blank" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.8z"/></svg>
+    </a>
+    <!-- X (Twitter) İkonu -->
+    <a href="#" target="_blank" aria-label="X (Twitter)">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a>
+    <!-- LinkedIn İkonu -->
+    <a href="#" target="_blank" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+    </a>
+    <!-- YouTube İkonu -->
+    <a href="#" target="_blank" aria-label="YouTube">
+        <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </a>
+</div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Hızlı Linkler</h3>
+            <ul class="footer-links">
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                <li><a href="hizmetler.html">Ürünler & Hizmetler</a></li>
+                <li><a href="academy.html">Netaş Academy</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Hizmetlerimiz</h3>
+            <ul class="footer-links">
+                <li><a href="hizmetler.html">5G & Telekomünikasyon</a></li>
+                <li><a href="hizmetler.html">Siber Güvenlik Solutions</a></li>
+                <li><a href="hizmetler.html">Bulut Çözümleri</a></li>
+                <li><a href="hizmetler.html">Savunma Sanayii Ar-Ge</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>İletişim</h3>
+            <ul class="footer-contact">
+                <li><strong>Tel:</strong> +90 216 522 20 00</li>
+                <li><strong>E-posta:</strong> info@netas.com.tr</li>
+                <li><strong>Adres:</strong> Yenişehir Mah. Osmanlı Bulvarı No:11, Kurtköy, Pendik / İstanbul</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 Netaş Telekom Ödev Projesi. Tüm Hakları Saklıdır.</p>
+    </div>
+</footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

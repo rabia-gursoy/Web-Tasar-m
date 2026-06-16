@@ -1,0 +1,1440 @@
+/* Genel Sıfırlama */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 1. Katman: Zorunlu Kırmızı Bant */
+.top-warning-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background-color: #ff0000;
+    color: #ffffff;
+    text-align: center;
+    font-size: 11px;
+    line-height: 20px;
+    z-index: 1000;
+}
+
+/* 2. Katman: İnce Üst Bar (İletişim İçin) */
+.top-sub-bar {
+    position: fixed;
+    top: 20px; /* Kırmızı bandın hemen altından başlar */
+    left: 0;
+    width: 100%;
+    height: 35px;
+    background-color: #00828a; /* Netaş'ın sitesindeki turkuaz tonu */
+    z-index: 999;
+    display: flex;
+    align-items: center;
+}
+
+.top-bar-container {
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: flex-start; /* Sol tarafa yaslar */
+}
+
+.top-bar-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: opacity 0.3s;
+}
+
+.top-bar-link:hover {
+    opacity: 0.8;
+}
+
+/* 3. Katman: Ana Header ve Menü */
+
+
+
+/* Logo Stili */
+.logo {
+    color: #002855; /* Netaş Laciverti */
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.logo span {
+    color: #00828a; /* Logo yanındaki turkuaz detay */
+    font-weight: 300;
+}
+
+/* Ana Menü Linkleri */
+.nav-menu a {
+    color: #555555;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #00828a; /* Üzerine gelince turkuaz olur */
+}
+
+/* Sayfa İçeriklerinin Menünün Altında Kalmasını Engelleme */
+body {
+    /* Toplam menü yüksekliği kadar üstten boşluk bırakıyoruz */
+    /* 20px + 35px + 70px = 125px. Garanti olsun diye 140px idealdir */
+    padding-top: 140px; 
+    background-color: #f8f9fa;
+}
+/* Saira yazı tipini tüm site genelinde aktif hale getiriyoruz */
+body, button, input, textarea, select {
+    font-family: "Saira", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Başlıkların daha vurgulu ve kalın durması için */
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Saira", sans-serif;
+    font-weight: 700; /* Kalınlık değeri */
+    color: #002855;   /* Netaş kurumsal koyu mavi tonu */
+}
+
+/* Menülerin okunabilirliğini artırmak için */
+.nav-menu a, .top-bar-link {
+    font-family: "Saira", sans-serif;
+    font-weight: 500; /* Orta kalınlık */
+}
+
+
+.hero-section {
+    width: 100%;
+    height: 70vh; /* Ekranın %70'ini kaplasın */
+    /* Netaş renklerinden oluşan modern bir degrade maske ve arka plan görseli */
+    background: linear-gradient(135deg, rgba(0, 40, 85, 0.9) 0%, rgba(0, 130, 138, 0.8) 100%), 
+                url('../images/hero-tech.jpg') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff;
+    padding: 0 20px;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    color: #ffffff; /* Üstteki lacivert kuralı ezmek için beyaz yapıyoruz */
+    margin-bottom: 20px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+/* 1. Katman: Zorunlu Kırmızı Bant - SAYFAYLA BERABER GELECEK */
+.top-warning-bar {
+    position: fixed; /* Ekrana çakılı kalmasını sağlar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background-color: #ff0000;
+    color: #ffffff;
+    text-align: center;
+    font-size: 11px;
+    line-height: 20px;
+    z-index: 1000; /* En üstte kalması için en yüksek katman */
+}
+
+/* 2. Katman: İnce Üst Bar (İletişim) - YERİNDE SABİT KALACAK (KAYBOLACAK) */
+.top-sub-bar {
+    position: absolute; /* fixed yerine absolute yapıyoruz ki yukarı kayıp gitsin */
+    top: 20px; /* Kırmızı bandın hemen altından başlar */
+    left: 0;
+    width: 100%;
+    height: 35px;
+    background-color: #00828a;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+}
+
+/* 3. Katman: Ana Header ve Menü - YERİNDE SABİT KALACAK (KAYBOLACAK) */
+.main-header {
+    position: absolute; /* fixed yerine absolute yapıyoruz */
+    top: 55px; /* Kırmızı bant (20px) + Üst bar (35px) = 55px */
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    z-index: 998;
+}
+
+/* Sayfa İçeriklerinin Menünün Altında Kalmasını Engelleme */
+body {
+    padding-top: 140px; 
+    background-color: #f8f9fa;
+    position: relative;
+}
+
+/* ÖNEMLİ DOKUNUŞ: Sayfa aşağı kayarken içeriklerin kırmızı bandın 
+   altından geçerken kötü görünmesini engellemek için ana içeriğe üst boşluk veriyoruz */
+.main-content {
+    position: relative;
+    z-index: 1; /* Kırmızı bandın (1000) altında kalmasını garanti eder */
+}
+.features-grid {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    padding: 40px 5%;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    width: 300px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Fareyle üzerine gelince (Hover Efekti) */
+.feature-card:hover {
+    transform: translateY(-8px); /* Kartı yukarı kaldırır */
+    box-shadow: 0 12px 25px rgba(0, 82, 138, 0.15);
+}
+
+/* Kartın altına gizli, hover olunca uzayan teknolojik çizgi */
+.feature-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background-color: #00828a; /* Netaş Turkuazı */
+    transition: width 0.3s ease;
+}
+
+.feature-card:hover::before {
+    width: 100%; /* Çizgiyi soldan sağa uzatır */
+}
+.cta-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background-color: #14819a;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 50px; /* Oval modern buton */
+    box-shadow: 0 4px 15px rgba(0, 130, 138, 0.3);
+    transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+    background-color: #002855; /* Renk değiştirme */
+    box-shadow: 0 6px 20px rgba(0, 40, 85, 0.4);
+    transform: scale(1.03); /* Hafif büyüme */
+}
+.hero-text h1 {
+    font-size: 3rem;
+    color: #ffffff; /* Üstteki lacivert kuralı ezmek için beyaz yapıyoruz */
+    margin-bottom: 20px; /* Başlık ile altındaki yazı arasına boşluk */
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* YENİ EKLEME: Yazı ile buton arasına mükemmel bir kurumsal boşluk katıyoruz */
+.hero-text p {
+    font-size: 1.2rem;
+    margin-bottom: 40px; /* Metin ile buton (CTA) arasına net bir boşluk ekler */
+    max-width: 800px; /* Yazının çok yayılmaması ve şık durması için sınır */
+    margin-left: auto;
+    margin-right: auto;
+}
+/* Odak Alanlarımız Başlığını ve Bölümünü Düzenleme */
+.features-section {
+    padding: 60px 20px; /* Bölümün altından ve üstünden ferah bir boşluk */
+    text-align: center; /* Bölüm içindeki genel metinleri ortalar */
+}
+
+.features-section h2 {
+    font-size: 2.5rem;
+    color: #002855; /* Netaş Laciverti */
+    margin-bottom: 40px; /* Başlık ile alttaki kartlar arasına şık bir boşluk */
+    position: relative;
+    display: inline-block; /* Alttaki çizginin sadece yazı genişliğinde olması için */
+}
+
+/* İsteğe Bağlı Estetik Dokunuş: Başlığın altına küçük kurumsal bir çizgi */
+.features-section h2::after {
+    content: '';
+    display: block;
+    width: 60px; /* Çizginin genişliği */
+    height: 4px; /* Çizginin kalınlığı */
+    background-color: #00828a; /* Netaş Turkuazı */
+    margin: 10px auto 0 auto; /* Çizgiyi başlığa göre ortalar */
+    border-radius: 2px;
+}
+/* Footer Genel Ayarları */
+.main-footer {
+    background-color: #001A35; /* Netaş Kurumsal Koyu Lacivert */
+    color: #ffffff;
+    padding: 60px 0 0 0; /* Alttan boşluğu copyright bandı verecek */
+    font-size: 14px;
+    margin-top: 60px; /* Üstteki içeriklerle arasına mesafe */
+}
+
+.footer-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap; /* Mobilde sütunların alta kayması için */
+    gap: 30px;
+    justify-content: space-between;
+    padding-bottom: 40px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 220px; /* Ekran küçüldüğünde sütun bütünlüğünü korur */
+}
+
+/* Footer Başlıkları */
+.footer-col h3 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Footer Genel Ayarları - Rengi Turkuaz Tonuna Çekiyoruz */
+.main-footer {
+    background-color: #215E7A; /* Koyu lacivert yerine Netaş Turkuazı */
+    color: #ffffff;
+    padding: 60px 0 0 0; 
+    font-size: 14px;
+    margin-top: 60px; 
+}
+
+/* Footer Sütun Başlıkları - Turkuaz üzerinde tam beyaz olması için */
+.footer-col h3 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Footer İçindeki Açıklama ve Linklerin Rengi */
+/* (Arka plan açıldığı için yazıları daha temiz bir beyaz/gri tona çekiyoruz) */
+.footer-col p, .footer-links a, .footer-contact li {
+    color: #e2e8f0; /* Okunabilirliği yüksek açık gri/beyaz tonu */
+}
+
+.footer-links a {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Linklerin üzerine gelince koyu lacivert olsun ki kendini belli etsin */
+.footer-links a:hover {
+    color: #002855; 
+    padding-left: 5px; 
+}
+
+/* Sosyal Medya Butonları */
+.footer-socials a {
+    display: inline-block;
+    width: 35px;
+    height: 35px;
+    background-color: rgba(255, 255, 255, 0.2); /* Yarı saydam beyaz */
+    color: #ffffff;
+    text-align: center;
+    line-height: 35px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.footer-socials a:hover {
+    background-color: #002855; /* Üzerine gelince Netaş laciverti */
+}
+
+/* En Alt Telif Hakkı Bandı - Bir tık daha koyu bir turkuaz/mavi tonu */
+.footer-bottom {
+    background-color: #215E7A; /* Uyumlu koyu ton */
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+    color: #ffffff;
+    font-size: 13px;
+    opacity: 0.8;
+}
+/* Sosyal Medya İkon Alanı Konteyneri */
+.footer-socials {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+    padding: 0;
+    list-style: none; /* Olası liste işaretlerini tamamen temizler */
+}
+
+/* İkon Yuvarlakları Tasarımı */
+.footer-socials a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 245, 0.15); /* Hafif beyaz transparan arka plan */
+    border-radius: 50%; /* Kare yerine şık tam yuvarlak yapar */
+    transition: all 0.3s ease;
+}
+
+/* SVG İkonlarının Boyutu ve Rengi */
+.footer-socials a svg {
+    width: 20px;
+    height: 20px;
+    fill: #ffffff; /* İkonların rengini beyaz yapar */
+    transition: fill 0.3s ease;
+}
+
+/* Üzerine Gelince (Hover) Efekti */
+.footer-socials a:hover {
+    background-color: #ffffff; /* Arka plan beyaz olur */
+    transform: translateY(-3px); /* Hafifçe yukarı zıplar */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Hover Olunduğunda SVG İkonunun Rengi Değişsin */
+.footer-socials a:hover svg {
+    fill: #215E7A; /* Seçtiğin o güzel mat kurumsal mavi tonuna bürünür */
+}
+/* --- HAKKIMIZDA SAYFASI ÖZEL STİLLERİ --- */
+
+/* Genel İçerik Sınırlandırıcı */
+.container-inner {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Sayfa Başı Banner Alanı */
+.page-banner {
+    background-color: #215E7A; /* Seçtiğin o asil mat mavi rengi */
+    padding: 50px 0;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 40px;
+}
+
+.page-banner h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+/* Giriş Metni Bloğu */
+.about-intro {
+    padding: 20px 0 50px 0;
+}
+
+.about-text-block h3 {
+    font-size: 2rem;
+    color: #002855;
+    margin-bottom: 15px;
+}
+
+.about-text-block p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #4a5568;
+    margin-bottom: 35px;
+}
+
+/* Misyon & Vizyon Kartları Yan Yana (Grid Mimarisi) */
+.vision-mission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1-64fr));
+    gap: 30px;
+}
+
+.vm-card {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-top: 4px solid #00828a; /* Üstlerine kurumsal ince çizgi */
+}
+
+.vm-card h4 {
+    font-size: 1.4rem;
+    color: #002855;
+    margin-bottom: 15px;
+}
+
+.vm-card p {
+    color: #718096;
+    line-height: 1.6;
+}
+
+/* Rakamlarla Netaş Bölümü */
+.stats-section {
+    background-color: #f0f4f8;
+    padding: 60px 0;
+}
+
+.section-title-center {
+    text-align: center;
+    font-size: 2rem;
+    color: #002855;
+    margin-bottom: 40px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1-64fr));
+    gap: 20px;
+    text-align: center;
+}
+
+.stat-item {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #215E7A; /* Mat mavi numara vurgusu */
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 1rem;
+    color: #4a5568;
+    font-weight: 500;
+}
+/* Sayfa Başı Banner Alanı */
+.page-banner {
+    background-color: #215E7A; /* Seçtiğin o asil mat mavi rengi */
+    padding: 50px 0;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 40px;
+}
+
+/* YENİ/GÜNCEL EKLEME: Başlığın rengini tamamen beyaz yapıyoruz */
+.page-banner h2 {
+    font-size: 2.5rem;
+    color: #ffffff !important; /* Diğer genel h2 kurallarını ezmesi için !important ekledik */
+    margin-bottom: 10px;
+}
+/* --- RAKAMLARLA NETAŞ ALANI YENİ NESİL ESTETİK TASARIM --- */
+
+.stats-section {
+    background-color: #f4f8fa; /* Çok tatlı, gözü yormayan açık mavi-gri arka plan */
+    padding: 80px 0;
+    position: relative;
+}
+
+.section-title-center {
+    text-align: center;
+    font-size: 2.4rem;
+    color: #002855; /* Netaş Laciverti */
+    margin-bottom: 50px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+/* İstatistik Izgarası (Grid) */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+/* Yenilenen Teknolojik İstatistik Kartları */
+.stat-item {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 16px; /* Yumuşatılmış modern köşeler */
+    box-shadow: 0 10px 30px rgba(33, 94, 122, 0.04); /* Mavi tonlu hafif gölge */
+    text-align: center;
+    position: relative;
+    overflow: hidden; /* Arkadaki dev sayının taşmasını engeller */
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* Premium esneme efekti */
+    border: 1px solid rgba(33, 94, 122, 0.08);
+}
+
+/* Kartın Üzerine Gelince (Hover) Parlama ve Yükselme Efekti */
+.stat-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(33, 94, 122, 0.12);
+    border-color: #215E7A; /* Seçtiğin mat mavi çerçeveye dönüşür */
+}
+
+/* Kartın Arkasındaki Gizli Dev Sayı (Estetik Derinlik Efekti) */
+.stat-item::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    right: -10px;
+    font-size: 7rem;
+    font-weight: 900;
+    color: rgba(33, 94, 122, 0.03); /* Çok hafif, neredeyse görünmez transparan numara */
+    z-index: 1;
+    font-family: sans-serif;
+}
+
+/* Her kartın arkasına farklı sembolik numara/ikon havası katma */
+.stat-grid .stat-item:nth-child(1)::after { content: '55'; }
+.stat-grid .stat-item:nth-child(2)::after { content: 'ArGe'; }
+.stat-grid .stat-item:nth-child(3)::after { content: '40'; }
+.stat-grid .stat-item:nth-child(4)::after { content: 'Ank'; }
+
+/* Canlı Büyük Sayıların Stili */
+.stat-number {
+    display: block;
+    font-size: 3.2rem;
+    font-weight: 500;
+    color: #215E7A; /* Senin seçtiğin harika mat mavi rengi */
+    position: relative;
+    z-index: 2; /* Dev sayının üstünde kalması için */
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+/* Sayının Altındaki Kurumsal Küçük Çizgi */
+.stat-number::after {
+    content: '';
+    display: block;
+    width: 35px;
+    height: 3px;
+    background: linear-gradient(90deg, #215E7A, #00828a); /* Mat maviden turkuaza geçiş çizgisi */
+    margin: 8px auto 0 auto;
+    border-radius: 2px;
+}
+
+/* Sayının Altındaki Açıklama Metni */
+.stat-label {
+    display: block;
+    font-size: 1rem;
+    color: #4a5568;
+    font-weight: 600;
+    line-height: 1.4;
+    position: relative;
+    z-index: 2;
+    margin-top: 15px;
+}
+/* --- ÜRÜNLER VE HİZMETLER SAYFASI STİLLERİ --- */
+
+.services-section {
+    padding: 60px 0 90px 0;
+    background-color: #ffffff;
+}
+
+.services-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 3'lü Yan Yana Hizmet Izgarası (Grid) */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px; /* Kartların arasındaki modern boşluk */
+}
+
+/* Premium Hizmet Kart Tasarımı */
+.service-box {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(33, 94, 122, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* Esnek animasyon */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Sola hizalı şık duruş */
+}
+
+/* İkon Alanı */
+.service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    background: rgba(33, 94, 122, 0.06); /* Mat mavinin çok açık transparan tonu */
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    transition: background 0.3s ease;
+}
+
+.service-box h3 {
+    font-size: 1.4rem;
+    color: #002855; /* Netaş Laciverti */
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.service-box p {
+    font-size: 0.98rem;
+    color: #5a6578;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex-grow: 1; /* Kart boyları eşit değilse metni esnetip linkleri hizalar */
+}
+
+/* Kartın Altındaki Şık Ok Butonu */
+.service-link {
+    font-size: 0.95rem;
+    color: #215E7A; /* Mat mavi */
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Fareyle Kartın Üzerine Gelince Tetiklenen Efektler (Hover) */
+.service-box:hover {
+    transform: translateY(-10px); /* Kart yukarı esner */
+    border-color: rgba(33, 94, 122, 0.2);
+    box-shadow: 0 20px 40px rgba(33, 94, 122, 0.08); /* Tatlı bir mavi gölge yayılır */
+}
+
+.service-box:hover .service-icon {
+    background: #215E7A; /* İkon kutusu tamamen mat maviye boyanır */
+    color: #ffffff;
+}
+
+.service-box:hover .service-link {
+    color: #00828a; /* Ok linki turkuaza döner */
+    transform: translateX(5px); /* Ok sağa doğru hafifçe kayar */
+}
+/* --- NETAŞ ACADEMY SAYFASI ÖZEL STİLLERİ --- */
+
+.academy-section {
+    padding: 60px 0 90px 0;
+    background-color: #f8fafc; /* Eğitime uygun hafif mat soft gri arka plan */
+}
+
+.academy-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.academy-intro-text {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+}
+
+.academy-intro-text h3 {
+    font-size: 2.2rem;
+    color: #002855;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.academy-intro-text p {
+    font-size: 1.1rem;
+    color: #4a5568;
+    line-height: 1.7;
+}
+
+.catalog-title {
+    font-size: 1.6rem;
+    color: #002855;
+    margin-bottom: 30px;
+    font-weight: 600;
+    border-bottom: 2px solid rgba(33, 94, 122, 0.1);
+    padding-bottom: 10px;
+}
+
+/* 2'li Esnek Kurs Grid Yapısı */
+.academy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); /* Mobilde tam ekran, masaüstünde geniş yan yana */
+    gap: 30px;
+}
+
+/* Kurs Kartı Gövdesi */
+.academy-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    border: 1px solid rgba(0,0,0,0.04);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+/* Kartın Üzerindeki Şık Kategori Etiketi (Badge) */
+.card-badge {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    background-color: rgba(33, 94, 122, 0.1); /* Transparan mat mavi */
+    color: #215E7A;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.academy-card h3 {
+    font-size: 1.35rem;
+    color: #002855;
+    margin-bottom: 12px;
+    padding-right: 80px; /* Başlığın etikete çarpmasını engeller */
+    font-weight: 700;
+}
+
+.academy-card p {
+    font-size: 0.95rem;
+    color: #5a6578;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+/* Kurs Detay Bilgileri (Saat ve Seviye) */
+.card-meta {
+    display: flex;
+    gap: 20px;
+    font-size: 0.88rem;
+    color: #718096;
+    margin-bottom: 25px;
+    border-top: 1px dashed rgba(0,0,0,0.08);
+    padding-top: 15px;
+}
+
+/* Kart İçi Başvuru Butonu */
+.academy-btn {
+    display: inline-block;
+    text-align: center;
+    background-color: #215E7A; /* Mat mavi */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Kart ve Buton Hover Etkileşimleri */
+.academy-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(33, 94, 122, 0.08);
+}
+
+.academy-btn:hover {
+    background-color: #00828a; /* Üzerine gelince turkuaza döner */
+}
+
+/* Ekran küçüldüğünde (Mobil Uyum Kontrolü) */
+@media (max-width: 500px) {
+    .academy-grid {
+        grid-template-columns: 1fr;
+    }
+    .card-badge {
+        position: static;
+        display: inline-block;
+        margin-bottom: 10px;
+        width: max-content;
+    }
+    .academy-card h3 {
+        padding-right: 0;
+    }
+}
+/* --- BLOG SAYFASI ÖZEL STİLLERİ --- */
+
+.blog-section {
+    padding: 60px 0 90px 0;
+    background-color: #fcfdfe; /* Çok temiz, ferah blog arka planı */
+}
+
+.blog-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* 1. Öne Çıkan Büyük Haber Bloğu (Featured Post) */
+.featured-post {
+    background: linear-gradient(135deg, #002855 0%, #215E7A 100%); /* Lacivertten mat maviye geçiş */
+    color: #ffffff;
+    padding: 50px;
+    border-radius: 20px;
+    margin-bottom: 50px;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(33, 94, 122, 0.15);
+}
+
+.featured-badge {
+    background-color: #00828a; /* Turkuaz canlı vurgu */
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.blog-date {
+    display: block;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 15px;
+}
+
+.featured-content h2 {
+    font-size: 2.2rem;
+    color: #ffffff !important;
+    margin-bottom: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.featured-content p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    max-width: 800px;
+}
+
+.blog-read-more {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 4px;
+    transition: all 0.2s ease;
+}
+
+.blog-read-more:hover {
+    border-color: #ffffff;
+    padding-left: 5px; /* Küçük bir sağa kayma efekti */
+}
+
+/* 2. Diğer Yazılar İçin 3'lü Grid Yapısı */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Blog Kartı Tasarımı */
+.blog-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid rgba(33, 94, 122, 0.06);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.blog-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.blog-category {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #215E7A; /* Mat mavi kategori ismi */
+    text-transform: uppercase;
+    background: rgba(33, 94, 122, 0.05);
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.blog-card-date {
+    font-size: 0.85rem;
+    color: #a0aec0;
+}
+
+.blog-card-body h3 {
+    font-size: 1.3rem;
+    color: #002855;
+    margin-bottom: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.blog-card-body p {
+    font-size: 0.95rem;
+    color: #5a6578;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex-grow: 1; /* Kart boylarını eşitler */
+}
+
+/* Kartın Okuma Linki */
+.blog-link {
+    color: #002855;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+    display: inline-block;
+}
+
+/* Kart Hover Efektleri */
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(33, 94, 122, 0.06);
+    border-color: rgba(33, 94, 122, 0.15);
+}
+
+.blog-card:hover .blog-link {
+    color: #00828a; /* Fareyle gelince link turkuaza döner */
+}
+
+/* Mobil Ekran Düzenlemesi */
+@media (max-width: 768px) {
+    .featured-post {
+        padding: 30px;
+    }
+    .featured-content h2 {
+        font-size: 1.7rem;
+    }
+}/* Öne Çıkan Haber Etiketinin Yeni Uyumlu Mavi Rengi */
+.featured-badge {
+    background-color: #215E7A; /* Sitenin bütünüyle uyumlu, o çok beğendiğin mat mavi */
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); /* Hafif derinlik katması için minik bir gölge */
+}/* --- KARİYER SAYFASI ÖZEL STİLLERİ --- */
+
+.career-section {
+    padding: 60px 0 90px 0;
+    background-color: #ffffff;
+}
+
+.career-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.career-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+}
+
+.career-intro h3 {
+    font-size: 2.2rem;
+    color: #002855;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.career-intro p {
+    font-size: 1.1rem;
+    color: #4a5568;
+    line-height: 1.7;
+}
+
+.jobs-title {
+    font-size: 1.6rem;
+    color: #002855;
+    margin-bottom: 30px;
+    font-weight: 600;
+    border-bottom: 2px solid rgba(33, 94, 122, 0.1);
+    padding-bottom: 10px;
+}
+
+/* İş İlanları Liste Kapsayıcısı */
+.jobs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* İlan kartları arasındaki boşluk */
+}
+
+/* Yatay İş İlanı Kartı */
+.job-card {
+    background: #f8fafc; /* Hafif soft arka plan */
+    border-radius: 12px;
+    padding: 30px;
+    border: 1px solid rgba(33, 94, 122, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Buton ve yazıları dikeyde ortalar */
+    transition: all 0.3s ease;
+}
+
+.job-info {
+    flex: 1;
+    padding-right: 40px; /* Yazıların butona çok yaklaşmasını önler */
+}
+
+.job-info h3 {
+    font-size: 1.3rem;
+    color: #002855;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+/* Konum, Departman Bilgileri Alanı */
+.job-details {
+    font-size: 0.88rem;
+    color: #215E7A; /* Mat mavi vurgu rengi */
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.job-desc {
+    font-size: 0.95rem;
+    color: #5a6578;
+    line-height: 1.6;
+}
+
+/* Başvuru Butonu */
+.job-apply-btn {
+    display: inline-block;
+    background-color: #215E7A; /* Mat mavi */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap; /* Buton metninin alt satıra kırılmasını önler */
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Kart ve Buton Hover Etkileşimi */
+.job-card:hover {
+    transform: scale(1.01); /* Hafifçe öne doğru büyür */
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(33, 94, 122, 0.08);
+    border-color: rgba(33, 94, 122, 0.2);
+}
+
+.job-apply-btn:hover {
+    background-color: #00828a; /* Üzerine gelince turkuaza döner */
+}
+
+/* MOBİL UYUM (Ekran küçüldüğünde butonun alta inmesi) */
+@media (max-width: 768px) {
+    .job-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    .job-info {
+        padding-right: 0;
+    }
+    .job-apply-btn {
+        width: 100%;
+        text-align: center;
+    }
+}/* --- İLETİŞİM SAYFASI ÖZEL STİLLERİ --- */
+
+.contact-section {
+    padding: 60px 0 90px 0;
+    background-color: #f8fafc; /* Formların öne çıkması için hafif gri arka plan */
+}
+
+.contact-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr; /* Sol taraf biraz daha dar, sağ form alanı daha geniş */
+    gap: 50px;
+}
+
+/* Sol Sütun Kurumsal Bilgiler */
+.contact-info-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.info-box {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(33, 94, 122, 0.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+}
+
+.info-box h3 {
+    color: #002855;
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.info-line {
+    font-size: 0.95rem;
+    color: #5a6578;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.info-line:last-child {
+    margin-bottom: 0;
+}
+
+/* Temsili Harita Kutusu */
+.mock-map {
+    background: #e2e8f0;
+    height: 200px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #718096;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px dashed rgba(33, 94, 122, 0.2);
+}
+
+/* Sağ Sütun İletişim Form Kartı */
+.contact-form-wrapper {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(33, 94, 122, 0.05);
+}
+
+.contact-form-wrapper h3 {
+    color: #002855;
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+/* Form Elemanları Yapısı */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 8px;
+}
+
+/* Input ve Textarea Ortak Tasarımı */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    color: #2d3748;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    box-sizing: border-box; /* Taşmayı önleyen hayat kurtarıcı kural */
+}
+
+/* Kutulara Tıklanınca (Focus) Çalışacak Premium Efekt */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #215E7A; /* Çerçeve senin mat mavi rengine döner */
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(33, 94, 122, 0.1); /* Dışarıya tatlı mavi bir hare yayar */
+}
+
+/* Form Gönderme Butonu */
+.submit-form-btn {
+    width: 100%;
+    background-color: #215E7A; /* Mat mavi */
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Buton Hover Etkileşimi */
+.submit-form-btn:hover {
+    background-color: #00828a; /* Turkuaza döner */
+    transform: translateY(-2px);
+}
+
+.submit-form-btn:active {
+    transform: translateY(0); /* Basılma hissi */
+}
+
+/* RESPONSIVE (Mobil cihazlarda iki sütunun tek sütuna düşmesi) */
+@media (max-width: 900px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}/* --- MENÜ LİNKLERİ İÇİN AKICI ÇİZGİ EFEKTİ --- */
+.nav-menu a {
+    position: relative;
+    padding-bottom: 5px;
+}
+
+/* Çizginin ilk görünmez hali */
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #215E7A; /* Mat mavi çizgi */
+    transition: width 0.3s ease, left 0.3s ease;
+}
+
+/* Fareyle üzerine gelince çizginin ortadan dışa doğru büyümesi */
+.nav-menu a:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+/* Aktif olan sayfanın çizgisi hep tam dursun */
+.nav-menu a.active::after {
+    width: 100%;
+    left: 0;
+}/* --- BUTONLAR İÇİN PREMIUM IŞIK DALGASI EFEKTİ --- */
+.submit-form-btn, .academy-btn, .job-apply-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Butonun içine gizlenen ışık huzmesi */
+.submit-form-btn::before, .academy-btn::before, .job-apply-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-25deg); /* Işığı yan yatırır */
+    transition: none;
+}
+
+/* Fareyle butonun üzerine gelindiğinde ışığın soldan sağa akması */
+.submit-form-btn:hover::before, .academy-btn:hover::before, .job-apply-btn:hover::before {
+    left: 150%;
+    transition: left 0.6s ease-in-out;
+}/* --- KARTLAR İÇİN 3D BOYUTLU SÜSÜ --- */
+.service-box, .blog-card, .academy-card, .stat-item {
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                box-shadow 0.4s ease, 
+                border-color 0.4s ease !important;
+}
+
+/* Fare üzerine geldiğinde kart çılgın gibi canlanıyor */
+.service-box:hover, .blog-card:hover, .academy-card:hover, .stat-item:hover {
+    transform: translateY(-12px) scale(1.03) rotate(1deg) !important; /* Hafif yana bükülme fantezisi */
+    border-color: #215E7A !important;
+    box-shadow: 0 20px 35px rgba(33, 94, 122, 0.15), 
+                0 4px 15px rgba(0, 130, 138, 0.1) !important;
+}/* --- YAZI SEÇME ÖZELLEŞTİRMESİ --- */
+::selection {
+    background-color: #215E7A; /* Mat mavi */
+    color: #ffffff; /* Beyaz yazı */
+}
+
+/* Safari tarayıcısı için de sağlama alalım */
+::-moz-selection {
+    background-color: #215E7A;
+    color: #ffffff;
+}/* --- SİBER MÜHENDİSLİK KARELİ ARKA PLAN DOKUSU --- */
+.services-section, .blog-section, .academy-section, .career-section, .contact-section {
+    background-color: #ffffff; /* Ana zemin beyaz */
+    /* CSS ile transparan çizgilerden oluşan milimetrik bir kare ağı örüyoruz */
+    background-image: 
+        linear-gradient(rgba(33, 94, 122, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(33, 94, 122, 0.03) 1px, transparent 1px);
+    background-size: 24px 24px; /* Karelerin boyutu */
+}/* --- BANNER ALTINA MODERN OVAL KAVİS --- */
+.page-banner {
+    padding: 70px 0 90px 0 !important; /* Alt kavis için boşluğu biraz artırdık */
+    /* Alt tarafı hafifçe oval bükme kodu */
+    clip-path: ellipse(100% 100% at 50% 0%);
+}/* --- SAYFA ARKASINA SOYUT IŞIK KÜRELERİ --- */
+.main-content {
+    position: relative;
+}
+
+/* Sağ üst köşedeki mat mavi ışık küresi */
+.main-content::before {
+    content: '';
+    position: fixed; /* Sayfa kaysa da arkada sabit kalır */
+    top: 10%;
+    right: -200px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(33, 94, 122, 0.06) 0%, rgba(255,255,255,0) 70%);
+    filter: blur(50px);
+    z-index: -1; /* İçeriklerin arkasında kalması için */
+    pointer-events: none;
+}
+
+/* Sol alt köşedeki hafif koyu mavi ışık küresi */
+.main-content::after {
+    content: '';
+    position: fixed;
+    bottom: -100px;
+    left: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 40, 85, 0.04) 0%, rgba(255,255,255,0) 70%);
+    filter: blur(60px);
+    z-index: -1;
+    pointer-events: none;
+}
